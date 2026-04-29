@@ -1,0 +1,255 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Turing Machine - Alan Turing's Legacy</title>
+  <link href="https://fonts.googleapis.com/css2?family=Nunito:wght@400;600;700;800&family=Space+Mono:wght@400;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+
+  <nav>
+    <div class="nav-logo"><span>⚙️</span> TuringLearn</div>
+    <div class="nav-tab active" onclick="showPage('home',this)">🏠 Home</div>
+    <div class="nav-tab" onclick="showPage('simulator',this)">🖥️ Simulator</div>
+    <div class="nav-tab" onclick="showPage('applications',this)">🌍 Applications</div>
+    <div class="nav-tab" onclick="showPage('video',this)">🎬 Prof. Lecture</div>
+    <div class="nav-tab" onclick="showPage('tryself',this)">✏️ Try Yourself</div>
+  </nav>
+
+  <!-- HOME PAGE -->
+  <div id="home" class="page active">
+    <div class="hero-card">
+      <img
+        src="file:///C:/Users/Vivek/.gemini/antigravity/brain/3bc9ea5f-bc27-4f05-949c-6afa715aab0e/alan_turing_portrait_1777114875425.png"
+        alt="Alan Turing"
+        style="width:340px;height:340px;object-fit:cover;border-radius:50%;border:8px solid #f5f3ff;box-shadow:0 12px 32px rgba(79,70,229,0.2);flex-shrink:0;">
+      <div>
+        <h1 style="font-size:3rem;margin-bottom:1rem;line-height:1.2;">Hello, I am <br><span style="color:#4f46e5;">Alan Turing</span></h1>
+        <p style="font-size:1.1rem;color:#4b5563;line-height:1.7;margin-bottom:1rem;">
+          In 1936, long before you held a smartphone or typed on a modern laptop, I asked myself a simple question:
+          <em>"Could a machine be built that solves any mathematical problem?"</em>
+        </p>
+        <p style="font-size:1.1rem;color:#4b5563;line-height:1.7;margin-bottom:1.5rem;">
+          To answer this, I imagined a theoretical device with an infinitely long tape and a read/write head that
+          follows basic rules. I called it a "Universal Computing Machine." Today, you know it as the <strong>Turing
+          Machine</strong>—the foundational model of computation that powers every single computer algorithm in existence!
+        </p>
+        <div style="display:flex;gap:1rem;">
+          <button class="btn-primary" onclick="showPage('simulator', document.querySelectorAll('.nav-tab')[1])">Try My Machine</button>
+          <button class="btn-secondary" onclick="showPage('applications', document.querySelectorAll('.nav-tab')[2])">See Applications</button>
+        </div>
+      </div>
+    </div>
+
+    <div style="max-width:1050px;margin:0 auto;display:flex;gap:3rem;align-items:center;margin-bottom:3rem;background:#fff;border-radius:24px;padding:2rem;border:2px solid #e0e7ff;box-shadow:0 12px 40px rgba(99,102,241,0.08);flex-wrap:wrap-reverse;">
+      <div style="flex:1;min-width:300px;">
+        <h2 style="font-size:1.8rem;color:#1a1a2e;font-weight:800;margin-bottom:1rem;">The Beauty of the Machine</h2>
+        <p style="font-size:1.05rem;color:#4b5563;line-height:1.7;margin-bottom:1rem;">
+          The beauty of the Turing Machine lies in its extreme simplicity. By breaking down complex mathematical
+          algorithms into elementary steps—reading a symbol, writing a symbol, and moving left or right—I proved that
+          even the most complicated logic can be automated.
+        </p>
+        <p style="font-size:1.05rem;color:#4b5563;line-height:1.7;">
+          This mathematical model led me to crack the Enigma code during WWII and subsequently set the theoretical
+          groundwork for Artificial Intelligence through the Turing Test. Everything you do on a computer today, from
+          parsing HTML to playing video games, boils down to these exact mechanical principles!
+        </p>
+        <div class="tape-demo" id="tapeDemoRow" style="justify-content:flex-start;margin-top:1.5rem;"></div>
+        <div style="font-size:0.85rem;color:#6b7280;margin-top:0.5rem;font-weight:bold;">↑ A tiny glimpse of the infinite Turing tape in action</div>
+      </div>
+      <img
+        src="file:///C:/Users/Vivek/.gemini/antigravity/brain/3bc9ea5f-bc27-4f05-949c-6afa715aab0e/turing_machine_vintage_1777114984140.png"
+        alt="Vintage Prototype"
+        style="width:100%;max-width:400px;border-radius:16px;box-shadow:0 8px 24px rgba(0,0,0,0.15);">
+    </div>
+  </div>
+
+  <!-- APPLICATIONS PAGE -->
+  <div id="applications" class="page">
+    <div class="app-header">
+      <h2>Applications of <span>Turing Logic</span></h2>
+      <p>Turing Machines and Automata are everywhere in computer science. Here's where these foundational principles shine in the real world.</p>
+    </div>
+    <div class="app-grid">
+      <div class="app-card">
+        <div class="app-icon" style="background:linear-gradient(135deg,#a855f7,#7e22ce);">⏱️</div>
+        <h3>Algorithm Complexity (Big O)</h3>
+        <p>The Turing Machine provides the mathematical foundation for measuring time and space complexity. It is the gold standard used by computer scientists to classify problems into classes like P and NP.</p>
+      </div>
+      <div class="app-card">
+        <div class="app-icon" style="background:linear-gradient(135deg,#3b82f6,#1d4ed8);">🔒</div>
+        <h3>Cryptography &amp; Security</h3>
+        <p>Turing's concepts cracked the Enigma code. Today, the concept of Turing completeness is used to evaluate the computational safety of cryptographic hashes, blockchain smart contracts, and secure architectures.</p>
+      </div>
+      <div class="app-card">
+        <div class="app-icon" style="background:linear-gradient(135deg,#10b981,#047857);">⚙️</div>
+        <h3>CPU Architecture</h3>
+        <p>The Von Neumann architecture, which powers every modern laptop and smartphone, is simply a practical hardware implementation of a <span class="highlight-badge">Universal</span> Turing Machine with random-access memory.</p>
+      </div>
+      <div class="app-card">
+        <div class="app-icon" style="background:linear-gradient(135deg,#f97316,#c2410c);">🤖</div>
+        <h3>Artificial Intelligence</h3>
+        <p>By establishing the theoretical limits of computation, Turing also formulated the Turing Test, creating the first true philosophical and mathematical framework for evaluating machine intelligence.</p>
+      </div>
+      <div class="app-card">
+        <div class="app-icon" style="background:linear-gradient(135deg,#ec4899,#be185d);">🛑</div>
+        <h3>The Halting Problem</h3>
+        <p>Turing proved that some problems are mathematically impossible for any computer to solve. This profound realization saves engineers from wasting time trying to build perfect infinite-loop detectors.</p>
+      </div>
+      <div class="app-card">
+        <div class="app-icon" style="background:linear-gradient(135deg,#6366f1,#4338ca);">🧬</div>
+        <h3>Biological Computing</h3>
+        <p>Modern biological computers and DNA sequencers use state transitions mirroring a Turing tape. Biological enzymes read and write genetic code exactly like the mechanical head of our simulator!</p>
+      </div>
+    </div>
+  </div>
+
+  <!-- SIMULATOR PAGE -->
+  <div id="simulator" class="page">
+    <div class="sim-container">
+      <div class="sim-title">
+        <h2>⚙️ Turing Machine Simulator</h2>
+        <p>Enter two numbers in unary and watch the machine multiply them step by step</p>
+      </div>
+
+      <div class="sim-card">
+        <h3>📥 Input Setup</h3>
+        <div class="input-row">
+          <div class="input-group">
+            <label>First Number (m)</label>
+            <input class="num-input" type="number" id="numA" value="2" min="1" max="6" />
+          </div>
+          <div style="font-size:1.5rem;font-weight:800;color:#4f46e5;padding-top:18px;">×</div>
+          <div class="input-group">
+            <label>Second Number (n)</label>
+            <input class="num-input" type="number" id="numB" value="3" min="1" max="6" />
+          </div>
+          <div style="padding-top:18px;display:flex;flex-direction:column;gap:4px;">
+            <label style="font-size:0.8rem;font-weight:700;color:#6b7280;">Tape Input Preview</label>
+            <div id="tapeInputPreview" style="font-family:'Space Mono',monospace;font-size:1rem;background:#f5f3ff;padding:6px 12px;border-radius:8px;color:#4f46e5;font-weight:700;border:2px solid #c4b5fd;min-width:140px;text-align:center;"></div>
+          </div>
+          <button class="btn-primary" onclick="initSim()" style="margin-top:18px;">▶ Load Tape</button>
+        </div>
+      </div>
+
+      <div class="sim-card">
+        <h3>📼 Tape Visualization</h3>
+        <div class="status-row" id="statusRow" style="margin-bottom:1rem;">
+          <div class="status-badge"><span class="label">State</span><span class="value" id="stateDisp">—</span></div>
+          <div class="status-badge"><span class="label">Step</span><span class="value" id="stepDisp">0</span></div>
+          <div class="status-badge"><span class="label">Head</span><span class="value" id="headDisp">—</span></div>
+          <div class="status-badge"><span class="label">Reading</span><span class="value" id="readDisp">—</span></div>
+        </div>
+        <div class="tape-area" id="tapeArea">
+          <div style="text-align:center;color:#9ca3af;font-size:1rem;padding:3rem;font-weight:600;">Load tape to begin simulation</div>
+        </div>
+        <div class="controls-row">
+          <button class="btn-primary" onclick="stepOnce()" id="btnStep" disabled>⏭ Step</button>
+          <button class="btn-secondary" onclick="runAuto()" id="btnRun" disabled>▶ Auto Run</button>
+          <button class="btn-skip" onclick="skipToResult()" id="btnSkip" disabled>⏩ Skip to Result</button>
+          <button class="btn-small" onclick="resetSim()">↺ Reset</button>
+          <div class="speed-row">
+            <label>Speed</label>
+            <input type="range" id="speedSlider" min="50" max="1000" value="300" step="50" />
+            <span id="speedVal" style="font-size:0.8rem;color:#6b7280;font-weight:700;width:45px;">300ms</span>
+          </div>
+        </div>
+      </div>
+
+      <div class="sim-card" id="stepLogCard">
+        <h3>📋 Step Log</h3>
+        <div class="step-log" id="stepLog">
+          <div style="color:#9ca3af;font-size:0.85rem;">Steps will appear here as the machine runs...</div>
+        </div>
+      </div>
+
+      <div class="sim-card" id="resultCard" style="display:none;">
+        <div class="result-banner">
+          <h3>🎉 Computation Complete!</h3>
+          <div class="result-num" id="resultNum"></div>
+          <p id="resultText"></p>
+        </div>
+      </div>
+
+      <div class="sim-card" id="diagramCard" style="display:none;">
+        <h3>🔵 State Transition Diagram</h3>
+        <p style="font-size:0.9rem;color:#6b7280;margin-bottom:0.5rem;">States visited during this computation are highlighted in purple. Edge conditions are shown as <code style="background:#f1f5f9;padding:2px 5px;border-radius:4px;font-family:'Space Mono';font-size:0.85rem;">read / write , move direction</code>.</p>
+        <div class="diagram-area">
+          <svg id="stateDiagram" class="diagram-svg" viewBox="0 0 700 420" xmlns="http://www.w3.org/2000/svg" height="420"></svg>
+        </div>
+      </div>
+
+      <div class="sim-card" id="tuplesCard" style="display:none;">
+        <h3>📊 All Transition Tuples Used</h3>
+        <p style="font-size:0.9rem;color:#6b7280;margin-bottom:1rem;">Every (state, read, write, move, next-state) tuple the machine executed in this run:</p>
+        <div class="tuples-grid">
+          <div class="tuple-row header">
+            <div>State</div><div>Read</div><div>Write</div><div>Move</div><div>Next</div>
+          </div>
+          <div id="tuplesBody"></div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- VIDEO PAGE -->
+  <div id="video" class="page">
+    <div class="video-page">
+      <div class="video-header">
+        <h2>🎬 Professor's Lecture</h2>
+        <div class="prof-badge">
+          <span>👩‍🏫 Prof. Anuja Zade — Unary Multiplication Explained</span>
+        </div>
+      </div>
+      <div class="video-frame" id="videoFrameContainer">
+        <a href="https://youtu.be/uLtPAV59oiQ?si=TLbV9efwB4gbcaOS" target="_blank" class="video-link-hover">
+          <img src="E:\intelli-credit\FINAL TUMBNAILS\MARK-39.jpg" alt="Professor Lecture Thumbnail"
+            style="width:100%;aspect-ratio:16/9;object-fit:cover;display:block;">
+          <div class="play-btn-overlay">
+            <div class="play-triangle"></div>
+          </div>
+        </a>
+      </div>
+      <div class="video-note">
+        💡 <strong>Study Tip:</strong> Watch the video first to understand the concept, then head to the Simulator tab to practice step-by-step and see every tuple and state transition in action!
+      </div>
+    </div>
+  </div>
+
+  <!-- TRY YOURSELF PAGE -->
+  <div id="tryself" class="page">
+    <div class="quiz-container">
+      <div class="quiz-header">
+        <h2>✏️ Try Yourself</h2>
+        <p>Test your Turing Machine knowledge — pick a level and answer the questions!</p>
+      </div>
+      <div class="level-tabs">
+        <button class="level-btn easy active" id="btn-easy" onclick="loadLevel('easy')">🟢 Easy</button>
+        <button class="level-btn medium" id="btn-medium" onclick="loadLevel('medium')">🟡 Medium</button>
+        <button class="level-btn hard" id="btn-hard" onclick="loadLevel('hard')">🔴 Hard</button>
+      </div>
+      <div class="quiz-score-bar">
+        <div class="score-pill"><span class="sl">LEVEL</span><span class="sv" id="scoreLvl">Easy</span></div>
+        <div class="score-pill"><span class="sl">SCORE</span><span class="sv" id="scoreVal">0</span></div>
+        <div class="score-pill"><span class="sl">QUESTION</span><span class="sv" id="scoreQ">1 / 5</span></div>
+        <button class="next-q-btn" onclick="nextQuestion()">Next Question ➜</button>
+      </div>
+      <div id="quizArea"></div>
+    </div>
+  </div>
+
+  <script>
+    function showPage(id, el) {
+      document.querySelectorAll('.page').forEach(p => p.classList.remove('active'));
+      document.querySelectorAll('.nav-tab').forEach(t => t.classList.remove('active'));
+      document.getElementById(id).classList.add('active');
+      if (el) el.classList.add('active');
+    }
+  </script>
+  <script src="home.js"></script>
+  <script src="simulator.js"></script>
+  <script src="tryself.js"></script>
+</body>
+</html>
